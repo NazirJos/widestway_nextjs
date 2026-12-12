@@ -1,0 +1,17 @@
+---
+# cPanel Git Version Control deployment for the Widestway Next.js app.
+#
+# This file runs after "Deploy HEAD Commit" in cPanel → Git Version Control
+# (and when triggered via the cPanel API from GitHub Actions).
+#
+# Before the first deploy, adjust the three paths below to match your account:
+#   REPO      the directory cPanel cloned this repo into
+#   APP       the "Application root" from cPanel → Setup Node.js App
+#   NODEVENV  the virtualenv cPanel created for that app (version = Node version,
+#             e.g. .../nodevenv/widestway/24 — must match the app's Node version)
+#
+# The source is synced into APP (so node_modules/.next/.env.production survive),
+# installed, built, and Passenger is restarted via tmp/restart.txt.
+deployment:
+  tasks:
+    - bash -lc 'set -euo pipefail; export NODE_ENV=production NEXT_TELEMETRY_DISABLED=1; REPO="$HOME/repositories/widestway"; APP="$HOME/widestway"; NODEVENV="$HOME/nodevenv/widestway/24"; rsync -a --delete --exclude ".git" --exclude "node_modules" --exclude ".next" --exclude ".env*" --exclude "tmp" "$REPO/" "$APP/"; source "$NODEVENV/bin/activate"; cd "$APP"; npm ci --no-audit --no-fund; npm run build; npm prune --omit=dev; mkdir -p tmp; touch tmp/restart.txt'

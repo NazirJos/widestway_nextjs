@@ -46,7 +46,7 @@ INSERT INTO public.daily_hints (day, hint) VALUES
 (9, 'Life is temporary; strive for Jannah by remaining steadfast in worship and living with sincerity, humility, and piety.'),
 (10, 'Remember Allah often, for the heart finds true peace and tranquility in the remembrance of its Creator.'),
 (11, 'Trust in Allah’s decree, for His wisdom surpasses human understanding, and every delay is for your ultimate benefit.'),
-(12, 'Your rizq is written; trust Allah’s provision, work diligently, and avoid despair, for He is Ar-Razzaq, the Sustainer.'),
+(12, 'Your rizq is written; trust Allah’s provision, work diligently, and avoid despair, for He is Ar-Razzaq SWT, the Sustainer.'),
 (13, 'Speak good or remain silent, for every word uttered has a weight and will be accounted for on the Day.'),
 (14, 'Modesty and humility beautify the soul, bringing you closer to Allah and earning respect from those around you.'),
 (15, 'Help others, for acts of kindness and charity bring blessings, purify wealth, and elevate your rank in the hereafter.'),

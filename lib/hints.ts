@@ -15,7 +15,7 @@ export const dailyHint: Hint[] = [
   { id: 9, hint: 'Life is temporary; strive for Jannah by remaining steadfast in worship and living with sincerity, humility, and piety.' },
   { id: 10, hint: 'Remember Allah often, for the heart finds true peace and tranquility in the remembrance of its Creator.' },
   { id: 11, hint: 'Trust in Allah\u2019s decree, for His wisdom surpasses human understanding, and every delay is for your ultimate benefit.' },
-  { id: 12, hint: 'Your rizq is written; trust Allah\u2019s provision, work diligently, and avoid despair, for He is Ar-Razzaq, the Sustainer.' },
+  { id: 12, hint: 'Your rizq is written; trust Allah\u2019s provision, work diligently, and avoid despair, for He is Ar-Razzaq SWT, the Sustainer.' },
   { id: 13, hint: 'Speak good or remain silent, for every word uttered has a weight and will be accounted for on the Day.' },
   { id: 14, hint: 'Modesty and humility beautify the soul, bringing you closer to Allah and earning respect from those around you.' },
   { id: 15, hint: 'Help others, for acts of kindness and charity bring blessings, purify wealth, and elevate your rank in the hereafter.' },

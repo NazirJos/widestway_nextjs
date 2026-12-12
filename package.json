@@ -5,9 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node server.js",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint",
     "seed:admin": "node --env-file=.env.local scripts/seed-admin.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   },
   "dependencies": {
     "@insforge/sdk": "^1.5.2",

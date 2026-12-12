@@ -1,5 +1,15 @@
 import type { NextConfig } from "next";
 
+const insforgeHost = (() => {
+  try {
+    return new URL(
+      process.env.NEXT_PUBLIC_INSFORGE_URL ?? "https://gmrnr877.eu-central.insforge.app"
+    ).hostname;
+  } catch {
+    return "gmrnr877.eu-central.insforge.app";
+  }
+})();
+
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
@@ -9,7 +19,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "bhtf6rvk.eu-central.insforge.app",
+        hostname: insforgeHost,
       },
       {
         protocol: "https",
