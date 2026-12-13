@@ -12,6 +12,10 @@
 #
 # The source is synced into APP (so node_modules/.next/.env.production survive),
 # installed, built, and Passenger is restarted via tmp/restart.txt.
+#
+# NOTE: do not export NODE_ENV=production before `npm ci` — npm then skips
+# devDependencies, which Next needs to build (typescript, tailwind, types).
+# NODE_ENV is set only for the build, and dropped for the production install.
 deployment:
   tasks:
-    - bash -lc 'set -euo pipefail; export NODE_ENV=production NEXT_TELEMETRY_DISABLED=1; REPO="$HOME/repositories/widestway"; APP="$HOME/widestway"; NODEVENV="$HOME/nodevenv/widestway/24"; rsync -a --delete --exclude ".git" --exclude "node_modules" --exclude ".next" --exclude ".env*" --exclude "tmp" "$REPO/" "$APP/"; source "$NODEVENV/bin/activate"; cd "$APP"; npm ci --no-audit --no-fund; npm run build; npm prune --omit=dev; mkdir -p tmp; touch tmp/restart.txt'
+    - bash -lc 'set -euo pipefail; export NEXT_TELEMETRY_DISABLED=1; REPO="$HOME/repositories/widestway"; APP="$HOME/widestway"; NODEVENV="$HOME/nodevenv/widestway/24"; rsync -a --delete --exclude ".git" --exclude "node_modules" --exclude ".next" --exclude ".env*" --exclude "tmp" "$REPO/" "$APP/"; source "$NODEVENV/bin/activate"; cd "$APP"; npm ci --no-audit --no-fund; NODE_ENV=production npm run build; npm prune --omit=dev; mkdir -p tmp; touch tmp/restart.txt'
